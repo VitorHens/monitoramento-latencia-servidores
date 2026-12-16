@@ -28,50 +28,34 @@ namespace ProjetoPVB02
         private void Button_Click(object sender, RoutedEventArgs e)
         {
 
-			int totalLinhas = dados.LineCount;
-            double soma = 0;
-            double maior = 0;
-            double menor = 0;
-
-			for (int i = 0; i < totalLinhas; i++)
-			{
-				string textoDaLinha=dados.GetLineText(i);
-                double n=double.Parse(textoDaLinha);
-
-                soma+=n;
-
-                if (i==0) {
-
-                    maior = n;
-                    menor = n;
-
-                } else {
-
-                    if (maior < n)
-                        maior = n;
-
-                    if (menor > n)
-                        menor = n;
-
-                }
-
-			}
-
-            double media = soma / totalLinhas;
-            double somaD = 0;
-
-            for (int i = 0; i < totalLinhas; i++)
+			var linhas = dados.Text.Split('\n');
+            int totalLinhas = 0;
+            double media = 0, somaD = 0;
+            double menor = double.PositiveInfinity, maior = double.NegativeInfinity;
+            qtd.Content = min.Content = max.Content = med.Content = var.Content = des.Content = "";
+            for (int i = 0; i < linhas.Length; i++)
             {
-				string textoDaLinha = dados.GetLineText(i);
-				double n = double.Parse(textoDaLinha);
-
-                double des = (n - media) * (n - media);
-                somaD += des;
-
-		    }
-
+                string texto = linhas[i].Trim();
+                if (texto.Length == 0) continue;
+                if (!double.TryParse(texto.Replace(',', '.'), System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out double n) || !double.IsFinite(n) || n < 0)
+                {
+                    MessageBox.Show($"Linha {i + 1}: informe uma latência não negativa.");
+                    return;
+                }
+                menor = Math.Min(menor, n);
+                maior = Math.Max(maior, n);
+                totalLinhas++;
+                double delta = n - media;
+                media += delta / totalLinhas;
+                somaD += delta * (n - media);
+            }
+            if (totalLinhas < 2)
+            {
+                MessageBox.Show("Informe pelo menos duas medições para calcular a variância amostral.");
+                return;
+            }
             double totalV = somaD / (totalLinhas - 1);
-
             double totalD = Math.Sqrt(totalV);
 
             qtd.Content = "Quantidade de elementos: " + totalLinhas.ToString("0");
