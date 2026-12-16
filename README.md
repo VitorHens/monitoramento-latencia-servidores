@@ -31,7 +31,7 @@ O projeto foi desenvolvido na disciplina de **Programação Visual Básica** e u
 git clone https://github.com/VitorHens/monitoramento-latencia-servidores.git
 ```
 
-2. Abra o projeto no **Visual Studio**.
+2. Abra [ProjetoPVB02.slnx](ProjetoPVB02.slnx) no Visual Studio com o SDK .NET 10 para Windows.
 3. Execute a aplicação.
 4. Digite ou cole os valores de latência na caixa de texto, utilizando um valor por linha.
 5. Clique no botão de cálculo para visualizar as estatísticas.
@@ -46,7 +46,9 @@ git clone https://github.com/VitorHens/monitoramento-latencia-servidores.git
 50
 ```
 
-A aplicação processa esses valores e apresenta quantidade, mínimo, máximo, média, variância amostral e desvio padrão amostral.
+Para essas cinco medições, o mínimo é 10 ms, o máximo é 50 ms e a média é 30 ms. A variância amostral é 250 ms² e o desvio padrão amostral é aproximadamente 15,81 ms.
+
+O [cálculo em C#](ProjetoPVB02/MainWindow.xaml.cs) atualiza a média e a soma dos desvios em uma passagem pelos dados. A variância usa o divisor `n − 1`, por isso são necessárias pelo menos duas medições. Linhas vazias são ignoradas.
 
 ## 🧠 Conceitos praticados
 
